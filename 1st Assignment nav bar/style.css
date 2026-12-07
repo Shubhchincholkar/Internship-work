@@ -1,0 +1,94 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(90deg, #071a0c 0%, #0b2e13 50%, #071a0c 100%);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border: 1px solid rgba(7, 253, 105, 0.3);
+  margin: 20px;
+  border-radius: 12px;
+
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  color: white;
+  font-size: 19px;
+  padding: 2px 15px;
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 1px;
+  z-index: 2;
+}
+
+
+
+.slide-box {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 100px;
+height: 33px;
+  background: linear-gradient(135deg, #49771c, #045d33, #00c853);
+  border-radius: 30px;
+  transition: 0.4s ease;
+  z-index: 1;
+}
+
+
+/* hover movement */
+
+.nav-link:nth-child(1):hover ~ .slide-box {
+  left: 5px;
+}
+
+.nav-link:nth-child(2):hover ~ .slide-box {
+  left: 100px;
+}
+
+.nav-link:nth-child(3):hover ~ .slide-box {
+  left: 195px;
+}
+
+.nav-link:nth-child(4):hover ~ .slide-box {
+  left: 306px;
+}
+
+.nav-link:nth-child(5):hover ~ .slide-box {
+  left: 425px;
+}
+img {
+  width: 150px;
+  height: 60px;
+}
+.btn {
+  background: linear-gradient(135deg, #49771c, #045d33, #00c853);
+  color: rgb(255, 247, 247);
+  border: none;
+  padding: 8px 20px;
+  font-size: 20px;
+  border-radius: 30px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav-div {
+  background: rgba(0, 255, 100, 0.08);
+  border: 1px solid rgba(29, 209, 101, 0.3);
+  border-radius: 20px;
+  padding: 5px 10px;
+  box-shadow: 0 8px 32px rgba(19, 164, 77, 0.15);
+    position: relative;   /* add this */
+  overflow: hidden;     /* add this */
+
+}
