@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Score Counter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+    <div class="badge">Live Score</div>
+    <h1>Cricket <span>Score</span> Counter</h1>
+  </header>
+  <div class="scoreboard">
+    <div class="score-row">
+      <div class="stat">
+        <div class="stat-label">Total Runs</div>
+        <div class="stat-value" id="runsDisplay">0</div>
+      </div>
+      <div class="divider"></div>
+      <div class="stat">
+        <div class="stat-label">Balls Left</div>
+        <div class="stat-value" id="ballsDisplay">120</div>
+      </div>
+    </div>
+
+    <div class="over-display">
+      <span class="over-label">This Over</span>
+      
+      <span class="over-text" id="overText">Over 0.0</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-run1" id="btnRun1" onclick="addRuns(1)">
+      <span class="btn-icon">🏃</span>
+      +1 Run
+      <span class="btn-sub">Singles</span>
+    </button>
+
+    <button class="btn btn-run4" id="btnRun4" onclick="addRuns(4)">
+      <span class="btn-icon">🔵</span>
+      +4 Runs
+      <span class="btn-sub">Boundary</span>
+    </button>
+
+    <button class="btn btn-run6" id="btnRun6" onclick="addRuns(6)">
+      <span class="btn-icon">🟣</span>
+      +6 Runs
+      <span class="btn-sub">Six!</span>
+    </button>
+
+    <button class="btn btn-show" id="btnShow" onclick="showScore()">
+      <span class="btn-icon">📊</span>
+      Show Total Score
+      <span class="btn-sub">Also logged in console</span>
+    </button>
+  </div>
+
+  <button class="btn-reset" onclick="resetGame()">↺ Reset Match</button>
+
+  <div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Student Marks</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="main-container">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <h2>Student Result CalCulator</h2>
+
+      <p>
+        Enter marks of three subjects to calculate total,percentage and grade
+      </p>
+
+      <div class="second-container">
+        <!-- LEFT SIDE -->
+        <div class="left-div">
+          <div class="stu-info">
+            <i class="fa-solid fa-circle-user"></i>
+            <h2>Student information</h2>
+
+            <div class="full-name">
+              <i class="fa-regular fa-user"></i>
+              <input type="text" placeholder="Full Name : " id="fullname" onchange="showvalue()"/>
+            </div>
+
+            <div class="marks-container">
+              <div class="book-logo">
+                <i class="fa-solid fa-book-open"></i>
+                <h2 >Enter Marks (Out of 100)</h2>
+              </div>
+
+              <div class="subjects">
+                <div class="subject-div">
+                  <i class="fa-solid fa-book"></i>
+                  <p>Subject 1</p>
+
+                  <input type="number" id="sub1" min="0" max="100" title="Subject 1" onchange="sub1marks()" />
+                </div>
+
+                <div class="subject-div">
+                  <i class="fa-solid fa-book"></i>
+                  <p>Subject 2</p>
+
+                  <input type="number" id="sub2" min="0" max="100" title="Subject 2" onchange="sub2marks()" />
+                </div>
+
+                <div class="subject-div">
+                  <i class="fa-solid fa-book"></i>
+                  <p>Subject 3</p>
+
+                  <input type="number" id="sub3" min="0" max="100" title="Subject 3" onchange="sub3marks()" />
+                </div>
+
+                <div class="clau-btn">
+                  <button id="calcu" onclick="claculate()">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span ">Calculate Result</span>
+                  </button>
+                </div>
+
+                <div class="reset" onclick=" resetResult()">
+                  <button>
+                    <i class="fa-solid fa-arrow-rotate-left"></i>
+                    <span>Reset</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right-div">
+          <div class="result">
+            <i class="fa-solid fa-trophy"></i>
+
+            <h2>Your Result</h2>
+
+            <div class="circle" id="circle">
+              <h2 id="percentage-circle">00.00</h2>
+              <p>percentage</p>
+            </div>
+
+            <div class="grade">
+              <button>
+                <i class="fa-solid fa-star"></i>
+                <span id="grade-btn">Grade</span>
+              </button>
+            </div>
+
+            <div class="analities">
+              <div class="ana-div">
+                <i class="fa-solid fa-square-pen"></i>
+
+                <p>Total Marks</p>
+
+                <span id="total-marks">--</span>
+              </div>
+
+              <div class="ana-div">
+                <i class="fa-solid fa-chart-column"></i>
+
+                <p>Percentage</p>
+
+                <span id="percentage">--%</span>
+              </div>
+
+              <div class="ana-div">
+                <i class="fa-brands fa-empire"></i>
+
+                <p>Grade</p>
+
+                <span id="grade">--</span>
+              </div>
+
+              <div class="ana-div">
+                <i class="fa-solid fa-flag"></i>
+
+                <p >Result</p>
+
+                <span id="result">--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

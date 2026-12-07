@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joke Generator</title>
+</head>
+<style>
+  /* ---------- BASE ---------- */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0a0a12;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    /* Two soft glowing blobs behind everything, purely CSS, no image needed */
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.25), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.25), transparent 40%);
+  }
+
+  /* ---------- CARD ---------- */
+  .card {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(150, 120, 255, 0.25);
+    border-radius: 24px;
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(124, 58, 237, 0.15);
+  }
+
+  .emoji {
+    font-size: 48px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #a78bfa, #60a5fa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 30px;
+  }
+
+  /* ---------- JOKE BOX ---------- */
+  #joke-box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(150, 120, 255, 0.2);
+    border-radius: 14px;
+    padding: 30px 25px;
+    margin-bottom: 30px;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  #joke-box.fade {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  #joke-text {
+    color: #e5e5f0;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+
+  /* ---------- BUTTON ---------- */
+  #generate-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 17px;
+    font-weight: 700;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #7c3aed, #2563eb);
+    box-shadow: 0 0 25px rgba(124, 58, 237, 0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  #generate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 35px rgba(124, 58, 237, 0.6);
+  }
+
+  #generate-btn:active {
+    transform: translateY(0);
+  }
+
+  #generate-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .footer {
+    margin-top: 25px;
+    color: #6b6b80;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="emoji">😂</div>
+    <h1>Random Joke Generator</h1>
+
+    <div id="joke-box">
+      <p id="joke-text">Click the button to get a joke!</p>
+    </div>
+
+    <button id="generate-btn">🎲 Generate Joke</button>
+
+    <div class="footer">Made with 🤍 and code 🧑‍💻</div>
+  </div>
+
+  <script>
+    const jokeBox = document.getElementById("joke-box");
+    const jokeText = document.getElementById("joke-text");
+    const btn = document.getElementById("generate-btn");
+
+    const API_URL =
+      "https://v2.jokeapi.dev/joke/Programming,Dark,Pun?blacklistFlags=religious,political,explicit&type=single";
+
+    async function fetchJoke() {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+      return data.joke;
+    }
+
+    async function generate() {
+      try {
+        btn.disabled = true;
+        jokeBox.classList.add("fade");
+        await new Promise((resolve) => setTimeout(resolve, 350));
+        const joke = await fetchJoke();
+        jokeText.textContent = joke;
+        jokeBox.classList.remove("fade");
+      } catch (error) {
+        jokeText.textContent = "Oops, couldn't fetch a joke. Try again!";
+        jokeBox.classList.remove("fade");
+        console.log(error);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    btn.addEventListener("click", generate);
+  </script>
+
+</body>
+</html>

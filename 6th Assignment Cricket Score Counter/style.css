@@ -1,0 +1,235 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+::-webkit-scrollbar{
+  display: none;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #0f1b0a;
+  color: #fdf6e3;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 48px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.badge {
+  display: inline-block;
+  background: #f5c518;
+  color: #1a1a2e;
+  font-family: "Oswald", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-family: "Oswald", sans-serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  color: #fdf6e3;
+}
+h1 span {
+  color: #f5c518;
+}
+
+.scoreboard {
+  background: #162210;
+  border: 1px solid rgba(245, 197, 24, 0.25);
+  border-radius: 12px;
+  padding: 28px 36px;
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.stat {
+  text-align: center;
+  flex: 1;
+}
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(253, 246, 227, 0.45);
+  margin-bottom: 6px;
+}
+.stat-value {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(3rem, 10vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #fdf6e3;
+  transition:
+    transform 0.15s ease,
+    color 0.15s ease;
+}
+#runsDisplay{
+  color: #f5c518;;
+}
+
+.divider {
+  width: 1px;
+  height: 80px;
+  background: rgba(245, 197, 24, 0.25);
+}
+
+/* Over display */
+.over-display {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(245, 197, 24, 0.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.over-label {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(253, 246, 227, 0.4);
+}
+
+.over-text {
+  font-family: "Oswald", sans-serif;
+  font-size: 1rem;
+  color: #f5c518;
+}
+
+/* ── Buttons ── */
+.controls {
+  width: 100%;
+  max-width: 520px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Oswald", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 16px 12px;
+  transition:
+    transform 0.1s,
+    opacity 0.2s,
+    box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn .btn-icon {
+  font-size: 1.4rem;
+}
+
+.btn .btn-sub {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  opacity: 0.75;
+  font-family: "Inter", sans-serif;
+}
+
+.btn-run1 {
+  background: #2d5a1b;
+  color: #fdf6e3;
+  box-shadow: 0 4px 14px rgba(45, 90, 27, 0.5);
+}
+
+.btn-run1:hover {
+  background: #3a7a24;
+  box-shadow: 0 6px 20px rgba(45, 90, 27, 0.7);
+}
+
+/* Run 4 Button */
+.btn-run4 {
+  background: linear-gradient(135deg, #1a5276, #2980b9);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(41, 128, 185, 0.4);
+}
+
+.btn-run4:hover {
+  box-shadow: 0 6px 22px rgba(41, 128, 185, 0.65);
+}
+
+/* Run 6 Button */
+.btn-run6 {
+  background: linear-gradient(135deg, #7d3c98, #a569bd);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(125, 60, 152, 0.45);
+}
+
+.btn-run6:hover {
+  box-shadow: 0 6px 22px rgba(168, 84, 204, 0.782);
+}
+
+.btn-show {
+  background: #f5c518;
+  color: #1a1a2e;
+  box-shadow: 0 4px 14px rgba(245, 197, 24, 0.4);
+  grid-column: 1 / -1;
+}
+.btn-show:hover {
+  background: #c9a010;
+  box-shadow: 0 6px 22px rgba(245, 197, 24, 0.6);
+}
+
+.btn-reset {
+  background: transparent;
+  border: 1px solid #c0392b;
+  color: #c0392b;
+  border-radius: 6px;
+  padding: 10px 24px;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  width: 100%;
+  max-width: 520px;
+}
+.btn-reset:hover {
+  background: #c0392b;
+  color: #fff;
+}
